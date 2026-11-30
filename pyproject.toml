@@ -19,7 +19,7 @@ keywords = [
   "pytest-plugin",
   "sql",
   "test",
-  "tests"
+  "tests",
 ]
 license = "MIT"
 license-files = [ "LICENSE" ]
