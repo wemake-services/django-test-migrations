@@ -31,9 +31,15 @@ INSTALLED_APPS = [
     # Our custom checks:
     'django_test_migrations.contrib.django_checks.AutoNames',
     'django_test_migrations.contrib.django_checks.DatabaseConfiguration',
+    'django_test_migrations.contrib.django_checks.MigrationClasses',
     # Custom:
     'main_app',
 ]
+
+DTM_IGNORED_MIGRATIONS = {
+    (app_label, '0001_initial')
+    for app_label in ('admin', 'auth', 'contenttypes', 'sessions')
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
