@@ -2,6 +2,15 @@
 
 We follow Semantic Versions since the `0.1.0` release.
 
+## Unreleased
+
+### Fixes
+
+- Fixes `statement_timeout` check on MariaDB:
+  `MAX_STATEMENT_TIME` is reported in seconds,
+  not milliseconds, so sub-second timeouts were reported
+  as not set and timeouts over the limit were not reported
+
 ## Version 1.7.0
 
 ### Features

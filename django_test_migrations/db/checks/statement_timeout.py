@@ -40,9 +40,11 @@ def _check_statement_timeout_setting(
         return
 
     try:
-        setting_value = int(
-            database_configuration.get_setting_value(
-                database_configuration.statement_timeout,
+        setting_value = (
+            database_configuration.statement_timeout_to_milliseconds(
+                database_configuration.get_setting_value(
+                    database_configuration.statement_timeout,
+                ),
             )
         )
     except exceptions.DatabaseConfigurationSettingNotFound:
@@ -71,7 +73,7 @@ def _ensure_statement_timeout_is_set(
             DjangoWarning(
                 (
                     f'{connection.alias}: statement timeout'
-                    ' "{database_configuration.statement_timeout}" '
+                    f' "{database_configuration.statement_timeout}" '
                     'setting is not set.'
                 ),
                 hint=(

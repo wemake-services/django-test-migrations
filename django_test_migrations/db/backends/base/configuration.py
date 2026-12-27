@@ -31,6 +31,18 @@ class BaseDatabaseConfiguration(abc.ABC):
     def statement_timeout(self) -> str:
         """Get `STATEMENT TIMEOUT` setting name."""
 
+    def statement_timeout_to_milliseconds(
+        self,
+        setting_value: DatabaseSettingValue,
+    ) -> int:
+        """Convert raw ``statement_timeout`` value to milliseconds.
+
+        PostgreSQL and MySQL report the timeout in milliseconds,
+        so the raw value is used as is by default.
+        Backends reporting it in other units override this method.
+        """
+        return int(float(setting_value))
+
     @abc.abstractmethod
     def get_setting_value(self, name: str) -> DatabaseSettingValue:
         """Retrieve value of ``vendor`` database's ``name`` setting.

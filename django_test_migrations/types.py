@@ -14,4 +14,4 @@ MigrationPlan: TypeAlias = list[tuple[Migration, bool]]
 
 AnyConnection: TypeAlias = Union['ConnectionProxy[Any]', BaseDatabaseWrapper]
 
-DatabaseSettingValue: TypeAlias = str | int
+DatabaseSettingValue: TypeAlias = str | int | float
