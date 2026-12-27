@@ -49,6 +49,6 @@ class MySQLDatabaseConfiguration(BaseDatabaseConfiguration):
             return int(float(setting_value) * 1000)
         return super().statement_timeout_to_milliseconds(setting_value)
 
-    @property
+    @cached_property
     def _is_mariadb(self) -> bool:
         return 'mariadb' in self.version.lower()
