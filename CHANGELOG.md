@@ -6,6 +6,8 @@ We follow Semantic Versions since the `0.1.0` release.
 
 ### Fixes
 
+- Fixes automatic migration name check missing migrations
+  numbered past `9999` (for example, `10000_auto_...`)
 - Fixes `statement_timeout` check on MariaDB:
   `MAX_STATEMENT_TIME` is reported in seconds,
   not milliseconds, so sub-second timeouts were reported

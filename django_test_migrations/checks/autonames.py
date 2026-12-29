@@ -1,5 +1,5 @@
+import re
 from collections.abc import Sequence
-from fnmatch import fnmatch
 from typing import Final
 
 from django.conf import settings
@@ -21,6 +21,18 @@ _SETTINGS_NAME: Final = 'DTM_IGNORED_MIGRATIONS'
 
 # Special key to ignore all migrations inside an app
 _IGNORE_APP_MIGRATIONS_SPECIAL_KEY: Final = '*'
+
+
+_AUTOMATIC_NAME_RE = re.compile(r'^\d+_auto_')
+"""Django names automatic migrations ``<number>_auto_<timestamp>``.
+
+The number is zero-padded to four digits, but grows past them
+once an app has more than 9999 migrations.
+"""
+
+
+def _is_automatic_name(migration_name: str) -> bool:
+    return _AUTOMATIC_NAME_RE.match(migration_name) is not None
 
 
 def _is_ignored(
@@ -75,7 +87,7 @@ def check_migration_names(
         if _is_ignored(app_label, migration_name, ignores):
             continue
 
-        if fnmatch(migration_name, '????_auto_*'):
+        if _is_automatic_name(migration_name):
             messages.append(
                 DjangoWarning(
                     (

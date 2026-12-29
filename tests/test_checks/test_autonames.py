@@ -3,6 +3,7 @@ from django.core.checks import WARNING
 
 from django_test_migrations.checks.autonames import (
     CHECK_NAME,
+    _is_automatic_name,  # noqa: PLC2701
     check_migration_names,
 )
 
@@ -49,3 +50,21 @@ def test_autonames_with_ignore_all_app_migrations(settings):
     warnings = check_migration_names()
 
     assert not warnings
+
+
+@pytest.mark.parametrize(
+    ('migration_name', 'expected'),
+    [
+        ('0004_auto_20191119_2125', True),
+        # The number grows past four digits after 9999 migrations.
+        ('10000_auto_20260101_1200', True),
+        ('0004_add_author', False),
+        ('0004_initial', False),
+        # Not a Django-generated name: the prefix is not a number.
+        ('abcd_auto_20191119_2125', False),
+        ('0004_AUTO_20191119_2125', False),
+    ],
+)
+def test_is_automatic_name(migration_name, expected):
+    """Automatic names are ``<number>_auto_<timestamp>``."""
+    assert _is_automatic_name(migration_name) is expected
