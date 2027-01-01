@@ -3,7 +3,11 @@ from typing import final
 from django.apps import AppConfig
 from django.core import checks
 
-from django_test_migrations.checks import autonames, database_configuration
+from django_test_migrations.checks import (
+    autonames,
+    database_configuration,
+    initial,
+)
 
 
 @final
@@ -72,3 +76,17 @@ class DatabaseConfiguration(AppConfig):
         """Register database configuration checks."""
         for check in database_configuration.CHECKS:
             checks.register(check, checks.Tags.database)
+
+
+@final
+class MigrationClasses(AppConfig):
+    """Register checks for migration class attributes."""
+
+    name = initial.CHECK_NAME
+    label = 'dtm_migration_classes'
+
+    def ready(self) -> None:
+        """Register the check when the apps are ready."""
+        checks.register(
+            initial.check_initial_migrations, checks.Tags.compatibility
+        )

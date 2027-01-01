@@ -279,9 +279,10 @@ python mange.py test --exclude-tag=migration_test  # Runs all except migration t
 
 ## Django Checks
 
-`django_test_migrations` comes with 2 groups of Django's checks for:
+`django_test_migrations` provides Django checks for:
 
 + detecting migrations scripts automatically generated names
++ detecting implicitly initial migrations
 + validating some subset of database settings
 
 ### Testing migration names
@@ -336,6 +337,27 @@ Or you can completely ignore entire app:
 DTM_IGNORED_MIGRATIONS = {
     ('dependency_app', '*'),
     ('another_dependency_app', '*'),
+}
+```
+
+### Initial migrations
+
+To warn when a migration relies on Django to infer that it is initial,
+add `django_test_migrations.contrib.django_checks.MigrationClasses`
+to `INSTALLED_APPS` and run `python manage.py check`.
+
+The check reports a migration when it omits `initial` and has no dependency
+on another migration in the same app. Set `initial = True` on that migration
+to make the intent explicit. Some migrations shipped with Django also
+meet this condition. For example, a new Django project can exclude these
+migrations with `DTM_IGNORED_MIGRATIONS`:
+
+```python
+DTM_IGNORED_MIGRATIONS = {
+    ('admin', '0001_initial'),
+    ('auth', '0001_initial'),
+    ('contenttypes', '0001_initial'),
+    ('sessions', '0001_initial'),
 }
 ```
 
